@@ -1,0 +1,7 @@
+/.phpunit.result.cache
+/node_modules
+/vendor
+composer.lock
+.DS_Store
+.idea
+.vscode

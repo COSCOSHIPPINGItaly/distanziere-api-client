@@ -22,10 +22,17 @@ class DistanziereServiceProvider extends ServiceProvider
         $this->app->singleton(DistanziereClientInterface::class, function ($app) {
             $config = $app['config']['distanziere'];
 
+            $logChannel = $config['logging']['channel'] ?? null;
+            $logger = null;
+            if (is_string($logChannel) && $logChannel !== ''
+                && $app['config']->has('logging.channels.'.$logChannel)) {
+                $logger = $app->make(LogManager::class)->channel($logChannel);
+            }
+
             $client = new DistanziereApiClient(
                 baseUrl: $config['base_url'],
                 bearerToken: $config['bearer_token'] ?? null,
-                logger: $app->make(LogManager::class)->channel('distanziere'),
+                logger: $logger,
                 timeout: $config['timeout'] ?? 30
             );
 

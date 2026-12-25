@@ -74,8 +74,9 @@ class DistanziereApiClient implements DistanziereClientInterface
                 'error' => $e->getMessage(),
             ];
 
-            if ($e->hasResponse()) {
-                $errorBody = json_decode($e->getResponse()->getBody()->getContents(), true);
+            $response = $e->getResponse();
+            if ($response !== null) {
+                $errorBody = json_decode($response->getBody()->getContents(), true);
                 $errorResponse['data'] = $errorBody;
             }
 
